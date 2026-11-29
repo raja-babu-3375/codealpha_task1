@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Curated Image Gallery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">Lumina Gallery</h1>
+          <p class="brand-subtitle">Curated Visual Anthology — Landscapes, Form &amp; Cosmos</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="slideshowBtn" class="btn btn-accent" type="button" aria-label="Open gallery slideshow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+          <span>Slideshow</span>
+        </button>
+
+        <button id="themeToggle" class="btn btn-ghost" type="button" aria-label="Toggle color theme"
+          title="Toggle light or dark theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
+            </path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="controls-bar" aria-label="Gallery filters and visual presets">
+      <div class="controls-group">
+        <span class="controls-label">Category</span>
+        <div id="categoryFilters" class="pill-row" role="tablist" aria-label="Image categories">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+
+      <div class="controls-right">
+        <div class="controls-group">
+          <span class="controls-label">Tone Filter</span>
+          <div id="visualFilters" class="pill-row pill-row--compact" role="group" aria-label="Image visual filters">
+            <button class="filter-pill is-active" type="button" data-filter="original">Original</button>
+            <button class="filter-pill" type="button" data-filter="noir">Noir</button>
+            <button class="filter-pill" type="button" data-filter="warm">Warm</button>
+            <button class="filter-pill" type="button" data-filter="cool">Cool</button>
+            <button class="filter-pill" type="button" data-filter="vivid">Vivid</button>
+          </div>
+        </div>
+
+        <p id="galleryCount" class="gallery-count" aria-live="polite">Showing 12 of 12 works</p>
+      </div>
+    </section>
+
+    <section aria-label="Image grid">
+      <div id="galleryGrid" class="gallery-grid" data-visual-filter="original">
+        <!-- Cards rendered dynamically by script.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Design By Raja</p>
+      <p class="footer-credit">Task-1-Completed</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle"
+    aria-hidden="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <div class="lightbox-status">
+          <span id="lightboxCounter" class="lightbox-counter">1 / 12</span>
+          <span id="lightboxCategory" class="lightbox-badge">Nature</span>
+        </div>
+
+        <div class="lightbox-tools">
+          <div class="lightbox-filter-pills" role="group" aria-label="Lightbox image filter">
+            <button class="mini-pill is-active" type="button" data-lb-filter="original">Original</button>
+            <button class="mini-pill" type="button" data-lb-filter="noir">Noir</button>
+            <button class="mini-pill" type="button" data-lb-filter="warm">Warm</button>
+            <button class="mini-pill" type="button" data-lb-filter="cool">Cool</button>
+            <button class="mini-pill" type="button" data-lb-filter="vivid">Vivid</button>
+          </div>
+
+          <button id="autoplayBtn" class="lb-icon-btn" type="button" aria-label="Toggle slideshow autoplay"
+            title="Play / Pause slideshow">
+            <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3"></polygon>
+            </svg>
+            <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+
+          <button id="closeLightboxBtn" class="lb-icon-btn" type="button" aria-label="Close lightbox"
+            title="Close (Esc)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button id="prevBtn" class="lb-nav-btn lb-nav-prev" type="button" aria-label="Previous image"
+          title="Previous (Left Arrow)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+
+        <figure class="lightbox-figure">
+          <div class="lightbox-image-wrap">
+            <img id="lightboxImage" class="lightbox-image" src="" alt="" />
+          </div>
+          <figcaption class="lightbox-caption">
+            <div>
+              <h2 id="lightboxTitle" class="lightbox-title"></h2>
+              <p id="lightboxDesc" class="lightbox-desc"></p>
+            </div>
+            <span id="lightboxMeta" class="lightbox-meta"></span>
+          </figcaption>
+        </figure>
+
+        <button id="nextBtn" class="lb-nav-btn lb-nav-next" type="button" aria-label="Next image"
+          title="Next (Right Arrow)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div id="lightboxThumbs" class="lightbox-thumbs" aria-label="Gallery thumbnails">
+        <!-- Thumbnails populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
